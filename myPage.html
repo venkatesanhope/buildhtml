@@ -1,0 +1,294 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width">
+    <title>Title</title>
+    <link href="assets/styles.css" rel="stylesheet" type="text/css">
+    <link href="assets/animations.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+    <audio id="bgm" type="audio/mpeg" src="assets/audio/Football%20Theme%20-%20Background%20Sport%20(Royalty%20Free%20Music)%20-%20by%20AndrewVovchynaMusic.mp3" loop></audio>
+    <audio id="wrong" type="audio/mpeg" src="assets/audio/cannot.mp3"></audio>
+    <audio id="correct" type="audio/mpeg" src="assets/audio/cheer.mp3"></audio>
+    <audio id="click" type="audio/mpeg" src="assets/audio/click.mp3"></audio>
+    <!-- intro -->
+    <div id="openingLogo" onclick="logoClick()"></div>
+    <video id="openingVideo" class="video" onended="nextVideo('openingVideo','introVideo')">
+        <source src="assets/videos/logo_black_arr_720p.mp4" type="video/mp4">
+    </video>
+    <video id="introVideo" class="video" onended="introNextVideo('introVideo','intro1')">
+        <source src="assets/videos/00_intro.mp4" type="video/mp4">
+    </video>
+    <!-- gameintro -->
+    <div id="volumeOn" class="volume" onclick="bgmOff()"></div>
+    <div id="volumeOff" class="volume" onclick="bgmOn()"></div>
+    <video id="intro1" class="video" onended="videoEnded('intro1btn')">
+        <source src="assets/videos/tutorial/01.mp4" type="video/mp4">
+    </video>
+    <div id="intro1btn" class="nextBtn" onclick="clickNextVideo('intro1', 'intro1a')"></div>
+    <video id="intro1a" class="video" onended="introEnded()">
+        <source src="assets/videos/tutorial/01a.mp4" type="video/mp4">
+    </video>
+    <div id="learnBtn" class="option1" onclick="clickNextVideo('intro1a','intro1a2')"></div>
+    <div id="skipBtn" class="option2" onclick="clickNextVideo('intro1a','start')"></div>
+    <!-- introduction Menu -->
+    <video id="intro1a2" class="video" onended="tipsMenu()">
+        <source src="assets/videos/tutorial/01a-02.mp4" type="video/mp4">
+    </video>
+    <div id="menu1" class="introMenuOption" onclick="clickNextVideo('intro1a2', 'menu1A')"></div>
+    <div id="menu2" class="introMenuOption" onclick="clickNextVideo('intro1a2', 'menu2A')"></div>
+    <div id="menu3" class="introMenuOption" onclick="clickNextVideo('intro1a2', 'menu3A')"></div>
+    <div id="menu4" class="introMenuOption" onclick="clickNextVideo('intro1a2', 'menu4A')"></div>
+    <div id="mainBackBtn" class="backBtn" onclick="clickNextVideo('intro1a2','intro1a')"></div>
+    <div id="menuBackBtn" class="backBtn" onclick="menuBack()"></div>
+    <div id="toggleNext" class="toggle" onclick="nextTip('Next')"></div>
+    <div id="togglePrev" class="toggle" onclick="nextTip('Prev')"></div>
+    <video id="menu1A" class="tipsVideo" onended="videoEnded('menuBackBtn')">
+        <source src="assets/videos/tutorial/02-02sa.mp4" type="video/mp4">
+    </video>
+    <video id="menu2A" class="tipsVideo" onended="videoEnded('menuBackBtn')">
+        <source src="assets/videos/tutorial/02-02t.mp4" type="video/mp4">
+    </video>
+    <video id="menu3A" class="tipsVideo" onended="setTipName('BroadCast')">
+        <source src="assets/videos/tutorial/02-02bA.mp4" type="video/mp4">
+    </video>
+    <video id="menu3B" class="tipsVideo" onended="setTipName('BroadCast')">
+        <source src="assets/videos/tutorial/02bB.mp4" type="video/mp4">
+    </video>
+    <video id="menu3C" class="tipsVideo" onended="setTipName('BroadCast')">
+        <source src="assets/videos/tutorial/02bC.mp4" type="video/mp4">
+    </video>
+    <video id="menu4A" class="tipsVideo" onended="setTipName('Sponsor')">
+        <source src="assets/videos/tutorial/02-02spA.mp4" type="video/mp4">
+    </video>
+    <video id="menu4B" class="tipsVideo" onended="setTipName('Sponsor')">
+        <source src="assets/videos/tutorial/02spB.mp4" type="video/mp4">
+    </video>
+    <video id="menu4C" class="tipsVideo" onended="setTipName('Sponsor')">
+        <source src="assets/videos/tutorial/02spC.mp4" type="video/mp4">
+    </video>
+    <!-- Start -->
+    <video id="start" class="video" onended="videoEnded('yesGo','noBack')">
+        <source src="assets/videos/tutorial/03.mp4" type="video/mp4">
+    </video>
+    <div id="yesGo" class="option1" onclick="yesNext('start','start1')"></div>
+    <div id="noBack" class="option2" onclick="noNext('start','intro1a')"></div>
+    <video id="start1" class="video" onended="videoEnded('start1Btn')">
+        <source src="assets/videos/04a.mp4" type="video/mp4">
+    </video>
+    <div id="start1Btn" class="nextBtn" onclick="clickNextVideo('start1', 'start1b')"></div>
+    <!-- Jan -->
+    <video id="start1b" class="video" onended="nextVideo('start1b', 'start1bLoop', 'janOp1', 'janOp2')">
+        <source src="assets/videos/04a-04b.mp4" type="video/mp4">
+    </video>
+    <video id="start1bLoop" class="video" loop>
+        <source src="assets/videos/04b.mp4" type="video/mp4">
+    </video>
+    <div id="janOp1" class="option1" onclick="janFor('start1bLoop', 'janForVideo')"></div>
+    <div id="janOp2" class="option2" onclick="janAgainst('start1bLoop', 'janAgainstVideo')"></div>
+
+    <video id="janForVideo" class="video" onended="nextVideo('janForVideo','janForVideoLoop', 'janOp1Next')">
+        <source src="assets/videos/04b-05y.mp4" type="video/mp4">
+    </video>
+    <video id="janForVideoLoop" class="video" loop>
+        <source src="assets/videos/05y.mp4" type="video/mp4">
+    </video>
+    <div id="janOp1Next" class="nextBtn" onclick="clickNextVideo('janForVideoLoop', 'startFeb')"></div>
+
+    <video id="janAgainstVideo" class="video" onended="nextVideo('janAgainstVideo','janAgainstVideoLoop', 'janOp2Next')">
+        <source src="assets/videos/04b-05n.mp4" type="video/mp4">
+    </video>
+    <video id="janAgainstVideoLoop" class="video" loop>
+        <source src="assets/videos/05n.mp4" type="video/mp4">
+    </video>
+    <div id="janOp2Next" class="nextBtn" onclick="clickNextVideo('janAgainstVideoLoop', 'startFeb')"></div>
+    <!-- Feb -->
+    <!-- start -->
+    <video id="startFeb" class="video" onended="nextVideo('startFeb','startFeb2')">
+        <source src="assets/videos/05yn-06_1.mp4" type="video/mp4">
+    </video>
+    <video id="startFeb2" class="video" onended="nextVideo('startFeb2', 'startFeb2Loop', 'febOp1', 'febOp2')">
+        <source src="assets/videos/05yn-06_2.mp4" type="video/mp4">
+    </video>
+    <video id="startFeb2Loop" class="video" loop>
+        <source src="assets/videos/06.mp4" type="video/mp4">
+    </video>
+    <div id="febOp1" class="option1" onclick="febYes('startFeb2Loop', 'febYesVideoLoop', 'febFailVideoLoop','febOp1Next', 'febOp1FailNext')"></div>
+    <div id="febOp2" class="option2" onclick="febNo('startFeb2Loop', 'startMarch')"></div>
+    <!-- result-->
+    <video id="febYesVideoLoop" class="video" loop>
+        <source src="assets/videos/06y.mp4" type="video/mp4">
+    </video>
+    <div id="febOp1Next" class="nextBtn" onclick="clickNextVideo('febYesVideoLoop', 'startMarch')"></div>
+    <video id="febFailVideoLoop" class="video" loop>
+        <source src="assets/videos/06u.mp4" type="video/mp4">
+    </video>
+    <div id="febOp1FailNext" class="nextBtn" onclick="clickNextVideo('febFailVideoLoop', 'startMarch')"></div>
+
+
+    <!-- March -->
+    <!-- Start -->
+    <video id="startMarch" class="video" onended="nextVideo('startMarch', 'startMarchLoop', 'marchOp1', 'marchOp2')">
+        <source src="assets/videos/06yu-07_1.mp4" type="video/mp4">
+    </video>
+    <video id="startMarchLoop" class="video" loop>
+        <source src="assets/videos/07.mp4" type="video/mp4">
+    </video>
+    <div id="marchOp1" class="option1" onclick="marchYes('startMarchLoop', 'marchYesVideo')"></div>
+    <div id="marchOp2" class="option2" onclick="marchNo('startMarchLoop', 'startApril')"></div>
+    <!--Result -->
+    <video id="marchYesVideo" class="video" onended="videoEnded('marchOp1Next')">
+        <source src="assets/videos/07-07y.mp4" type="video/mp4">
+    </video>
+    <div id="marchOp1Next" class="nextBtn" onclick="clickNextVideo('marchYesVideo', 'startApril')"></div>
+    <!-- april -->
+    <!-- start -->
+    <video id="startApril" class="video" onended="nextVideo('startApril', 'startAprilLoop', 'aprilOp1', 'aprilOp2')">
+        <source src="assets/videos/07-07n-08.mp4" type="video/mp4">
+    </video>
+    <video id="startAprilLoop" class="video" loop>
+        <source src="assets/videos/08.mp4" type="video/mp4">
+    </video>
+    <div id="aprilOp1" class="option1" onclick="aprilYes('startAprilLoop', 'aprilYesVideo', 'aprilFailVideo')"></div>
+    <div id="aprilOp2" class="option2" onclick="aprilNo('startAprilLoop', 'startJuly')"></div>
+    <!-- result -->
+    <video id="aprilYesVideo" class="video" onended="aprilYesEnd('aprilYesVideo','aprilYesVideoLoop')">
+        <source src="assets/videos/08-08y.mp4" type="video/mp4">
+    </video>
+    <video id="aprilYesVideoLoop" class="video" onended="signEnded()">
+        <source src="assets/videos/08y.mp4" type="video/mp4">
+    </video>
+    <div id="aprilOp1Next" class="nextBtn" onclick="clickNextVideo('aprilYesVideoLoop', 'startJuly')"></div>
+    <video id="aprilFailVideo" class="video" onended="nextVideo('aprilFailVideo','aprilFailVideoLoop', 'aprilOp1FailNext')">
+        <source src="assets/videos/08-08u.mp4" type="video/mp4">
+    </video>
+    <video id="aprilFailVideoLoop" class="video" loop>
+        <source src="assets/videos/08u.mp4" type="video/mp4">
+    </video>
+    <div id="aprilOp1FailNext" class="nextBtn" onclick="clickNextVideo('aprilFailVideoLoop', 'startJuly')"></div>
+
+
+    <!-- july -->
+    <!-- start -->
+    <video id="startJuly" class="video" onended="videoEnded('julyNext')">
+        <source src="assets/videos/09-10.mp4" type="video/mp4">
+    </video>
+    <div id="julyNext" class="nextBtn" onclick="julyScenerio('startJuly', 'stadiumVideo', 'startAug')"></div>
+    <video id="stadiumVideo" class="video" onended="videoEnded('stadiumNext')">
+        <source src="assets/videos/10-10a.mp4" type="video/mp4">
+    </video>
+    <div id="stadiumNext" class="nextBtn" onclick="clickNextVideo('stadiumVideo', 'startAug')"></div>
+    <!-- Aug -->
+    <video id="startAug" class="video" onended="videoEnded('startAugNext')">
+        <source src="assets/videos/10-11a.mp4" type="video/mp4">
+    </video>
+    <div id="startAugNext" class="nextBtn" onclick="clickNextVideo('startAug', 'startAug2')"></div>
+    <video id="startAug2" class="video" onended="nextVideo('startAug2', 'startAug2Loop', 'augOp1', 'augOp2')">
+        <source src="assets/videos/11a-11b.mp4" type="video/mp4">
+    </video>
+    <video id="startAug2Loop" class="video" loop>
+        <source src="assets/videos/11b.mp4" type="video/mp4">
+    </video>
+    <div id="augOp1" class="option1" onclick="augYes('startAug2Loop', 'augYesVideo','augFailVideo')"></div>
+    <div id="augOp2" class="option2" onclick="augNo('startAug2Loop', 'startSepFail')"></div>
+    <!-- result -->
+    <video id="augYesVideo" class="video" onended="videoEnded('augOp1Next')">
+        <source src="assets/videos/11b-11bY.mp4" type="video/mp4">
+    </video>
+    <div id="augOp1Next" class="nextBtn" onclick="clickNextVideo('augYesVideo', 'startSepGood')"></div>
+    <video id="augFailVideo" class="video" onended="videoEnded('augOp1FailNext')">
+        <source src="assets/videos/11b-11bU.mp4" type="video/mp4">
+    </video>
+    <div id="augOp1FailNext" class="nextBtn" onclick="clickNextVideo('augFailVideo', 'startSepFail')"></div>
+    <!--Sep -->
+    <video id="startSepGood" class="video" onended="videoEnded('sepNextGood')">
+        <source src="assets/videos/11bY-12y.mp4" type="video/mp4">
+    </video>
+    <video id="startSepFail" class="video" onended="videoEnded('sepNextBad')">
+        <source src="assets/videos/11b-12u.mp4" type="video/mp4">
+    </video>
+    <div id="sepNextGood" class="nextBtn" onclick="sepEndedGood('startSepGood','startOct')">
+    </div>
+    <div id="sepNextBad" class="nextBtn" onclick="sepEndedBad('startSepFail', 'startOct')">
+    </div>
+    <!-- Oct -->
+    <!-- Start -->
+    <video id="startOct" class="video" onended="nextVideo('startOct', 'startOctLoop', 'octOp1', 'octOp2')">
+        <source src="assets/videos/12y-13.mp4" type="video/mp4">
+    </video>
+    <video id="startOctLoop" class="video" loop>
+        <source src="assets/videos/13.mp4" type="video/mp4">
+    </video>
+    <div id="octOp1" class="option1" onclick="octYes('startOctLoop', 'octYesVideo','octFailVideo')"></div>
+    <div id="octOp2" class="option2" onclick="octNo('startOctLoop', 'startDec')"></div>
+    <!-- result -->
+    <video id="octYesVideo" class="video" onended="signEnded2()">
+        <source src="assets/videos/13-13y.mp4" type="video/mp4">
+    </video>
+    <div id="octOp1Next" class="nextBtn" onclick="clickNextVideo('octYesVideo', 'startDec')"></div>
+    <video id="octFailVideo" class="video" onended="videoEnded('octOp1FailNext')">
+        <source src="assets/videos/13-13u.mp4" type="video/mp4">
+    </video>
+    <div id="octOp1FailNext" class="nextBtn" onclick="clickNextVideo('octFailVideo', 'startDec')"></div>
+    <!-- Dec -->
+    <video id="startDec" class="video" onended="videoEnded('decNext')">
+        <source src="assets/videos/13-14.mp4" type="video/mp4">
+    </video>
+    <div id="decNext" class="nextBtn" onclick="seasonEnd('startDec')"></div>
+    <!---season End-->
+    <video id="endGood" class="video" onended="videoEnded('seasonEndNext')">
+        <source src="assets/videos/15-15best.mp4" type="video/mp4">
+    </video>
+    <video id="endNormal" class="video" onended="videoEnded('seasonEndNext')">
+        <source src="assets/videos/15-15good.mp4" type="video/mp4">
+    </video>
+    <video id="endBad" class="video" onended="videoEnded('seasonEndNext')">
+        <source src="assets/videos/15-15_bad.mp4" type="video/mp4">
+    </video>
+    <div id="seasonEndNext" class="nextBtn" onclick="speakEnd()"></div>
+    <!---speak -->
+    <!--<video id="speakGood" class="video" onended="videoEnded('speakEndNext')">
+        <source src="assets/videos/15_best.mp4" type="video/mp4">
+    </video>
+    <video id="speakNormal" class="video" onended="videoEnded('speakEndNext')">
+        <source src="assets/videos/15_good.mp4" type="video/mp4">
+    </video>
+    <video id="speakBad" class="video" onended="videoEnded('speakEndNext')">
+        <source src="assets/videos/15_bad.mp4" type="video/mp4">
+    </video>
+    <div id="speakEndNext" class="nextBtn" onclick="speakEnd()"></div>-->
+    <!--Finale -->
+    <video id="finaleGood" class="video" onended="summaryEnd('finaleGood','end')">
+        <source src="assets/videos/15_best_1.mp4" type="video/mp4">
+    </video>
+    <video id="finaleNormal" class="video" onended="summaryEnd('finaleNormal','end')">
+        <source src="assets/videos/15_good_1.mp4" type="video/mp4">
+    </video>
+    <video id="finaleBad" class="video" onended="summaryEnd('finaleBad','end')">
+        <source src="assets/videos/15_bad_1.mp4" type="video/mp4">
+    </video>
+    <!-- End -->
+    <video id="end" class="video" onended="nextVideo('end', 'endLoop', 'endOp1', 'endOp2')">
+        <source src="assets/videos/16.mp4" type="video/mp4">
+    </video>
+        <video id="endLoop" class="video" loop>
+        <source src="assets/videos/16loop.mp4" type="video/mp4">
+    </video>
+    <div id="endOp1" class="option1" onclick="endYes('endLoop', 'introVideo')"></div>
+    <div id="endOp2" class="option2" onclick="endNo('endLoop', 'goodgame')"></div>
+    <video id="goodgame" class="video">
+        <source src="assets/videos/16end.mp4" type="video/mp4">
+    </video>
+
+
+
+
+    <script type="text/javascript" src="assets/js/jquery-2.1.4.min.js"></script>
+    <script src="assets/js/jquery-ui.js"></script>
+    <script src="assets/js/jquery.ui.touch-punch.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body></html>
